@@ -867,7 +867,7 @@ return {
       splash_art="https://steamusercontent-a.akamaihd.net/ugc/11585503904370165087/CDC920BC3A4B7E3D9FD5BA4CECF4101824D943C1/",
       expansion="EX01",
       hp="14",
-      vp="14",
+      vp="10",
       timeline="3",
       attacks={
          {
@@ -876,7 +876,7 @@ return {
             range="1",
             strength="4",
             effects={
-               "[After Combat Damage] Gain 1 [Strength] Upgrade",
+               "[Critical] [After Combat Damage] Gain 1 [Strength] Upgrade",
             }
          },
          {
@@ -885,7 +885,7 @@ return {
             range="4",
             strength="8",
             effects={
-               "[Damage +1] for each Upgrade on this unit (max +4)",
+               "[Critical] [Damage +1] for each Upgrade on this unit (max +4)",
             }
          },
       },
