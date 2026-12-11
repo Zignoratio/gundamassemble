@@ -233,7 +233,7 @@ return {
          {
             name="Cowardly Shot",
             keywords="[Response] [Energy 1]",
-            description="[After Combat Damage] If this unit attacked, Slow the target."
+            description="[After Combat Damage] If this unit attacked, [Slow] the target."
          },
          {
             name="Reactive Fire",
@@ -716,7 +716,7 @@ return {
       name="White Base [Trojan Horse]",
       title="Trojan Horse",
       pilot="Bright Noa",
-      tags={"Earth Federation - Carrier"},
+      tags={"Earth Federation", "Carrier"},
       faction="Earth Federation - Carrier",
       technical_name="SCV-70",
       splash_art="https://steamusercontent-a.akamaihd.net/ugc/11466243444129241733/231926C03EB7FD0D844616CE8002FAC99B44332B/",
@@ -731,7 +731,7 @@ return {
             range="5",
             strength="10",
             effects={
-               "[Critical] +1 [Damage] for each [Critical] rolled (Max. +4)",
+               "[Critical] [Damage +1] for each [Critical] rolled (Max. +4)",
             }
          },
       },
@@ -775,7 +775,7 @@ return {
          {
             name="Artillery Support",
             keywords="[Response]",
-            description="[After Combat Damage] Deal 1 [Damage] to each enemy within [Range] 3 that was attacked by another ally."
+            description="[After Combat Damage] Deal [Damage 1] to each enemy within [Range 3] that was attacked by another ally."
          },
          {
             name="Hover",
@@ -788,8 +788,8 @@ return {
       name="Ball [Tactical Pod]",
       title="Tactical Pod",
       pilot="",
-      tags={"Earth Federation", "Mass Produced", "Reinforcement"},
-      faction="Earth Federation - Mass Produced - Reinforcement",
+      tags={"Earth Federation", "Mass Produced"},
+      faction="Earth Federation - Mass Produced",
       technical_name="RB-79",
       splash_art="https://steamusercontent-a.akamaihd.net/ugc/12958784132842326550/7F1C5A73FD37244D1DE01518B520840E925237C6/",
       expansion="DX01-U05",
@@ -829,7 +829,7 @@ return {
       name="Musai [Light Cruiser]",
       title="Light Cruiser",
       pilot="",
-      tags={"Zeon - Carrier"},
+      tags={"Zeon", "Carrier"},
       faction="Zeon - Carrier",
       technical_name="Musai-class",
       splash_art="https://steamusercontent-a.akamaihd.net/ugc/17869565725440878616/E7B7495DFC64DBD531F94D7EDE9E340431185974/",
@@ -928,7 +928,7 @@ return {
             name="Arm Mega Particle Cannon",
             cost="4",
             range="SP",
-            strength="",
+            strength="6",
             sp_shape="Flower",
             effects={
                "[Before Attack Roll] Once per attack, this unit may spend up to [Energy 1] to gain [Strength +2] this attack.",
@@ -1014,7 +1014,7 @@ return {
             range="3",
             strength="3",
             effects={
-               "[Critical] [After Combat Damage] [Slow] the target.",
+               "[Critical] [Slow] the target.",
             }
          },
          {
@@ -1247,7 +1247,7 @@ return {
       splash_art="https://steamusercontent-a.akamaihd.net/ugc/10627377594558799439/245DB88773C8162E021F18810280B43EA3CA6D1F/",
       expansion="DX01-U03",
       hp="11",
-      vp="6",
+      vp="7",
       timeline="3",
       attacks={
          {
@@ -1267,7 +1267,7 @@ return {
             range="4",
             strength="7",
             effects={
-               "[Critical] Disarm the target",
+               "[Critical] [Disarm] the target",
             }
          },
       },
@@ -1275,7 +1275,7 @@ return {
          {
             name="Long Range Assault",
             keywords="[Command] [Energy]",
-            description="Low Recoils Cannons gains [Range +3] and ignores Line of Sight this Activation."
+            description="Low Recoils Cannons gains [Range +3] and ignores Line of Sight this activation."
          },
          {
             name="Entrenched",
@@ -1476,8 +1476,8 @@ return {
       name="Ball [Tactical Pod Reinforcement]",
       title="Tactical Pod Reinforcement",
       pilot="",
-      tags={"Earth Federation", "Mass Produced"},
-      faction="Earth Federation - Mass Produced",
+      tags={"Earth Federation", "Mass Produced", "Reinforcement"},
+      faction="Earth Federation - Mass Produced - Reinforcement",
       technical_name="RB-79",
       splash_art="https://steamusercontent-a.akamaihd.net/ugc/12958784132842326550/7F1C5A73FD37244D1DE01518B520840E925237C6/",
       expansion="DX01-U05A",
@@ -1576,6 +1576,7 @@ return {
             range="3",
             strength="4",
             effects={
+               "[Accuracy +1]",
                "[Critical] [Damage +2]",
             }
          },
