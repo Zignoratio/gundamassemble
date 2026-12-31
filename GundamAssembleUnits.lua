@@ -1851,5 +1851,140 @@ return {
             description="Return this RWS to Gundam Aerial's supply when this RWS or Gundam Aerial is defeated."
          },
       }
+   },
+   {
+      name="Magella Top [Air Support]",
+      title="Air Support",
+      pilot="",
+      tags={"Zeon", "Mass Producted"},
+      faction="Zeon - Mass Producted",
+      technical_name="",
+      splash_art="",
+      expansion="EX03-U03",
+      hp="8",
+      vp="5",
+      timeline="2",
+      attacks={
+         {
+            name="175mm Cannon",
+            cost="2",
+            range="4",
+            strength="3",
+            effects={
+               "This attack ignores Line of Sight.",
+               "[Critical] [Damage +1]",
+            }
+         },
+      },
+      abilities={
+         {
+            name="Combined Arms",
+            keywords="[Response] [Energy 1]",
+            description="[Before Attack Roll] Another attacker within [Range 3] gains [Strength +3] this attack."
+         },
+         {
+            name="Eyes in the Sky",
+            keywords="[Ongoing]",
+            description="Other allied units within [Range 3] gains [Accuracy +1]"
+         },
+         {
+            name="Hover",
+            keywords="[Ongoing]",
+            description="This unit ignores terrain movement penalties."
+         },
+      }
+   },
+   {
+      name="Magella Attack [Heavy Assault]",
+      title="Heavy Assault",
+      pilot="",
+      tags={"Zeon", "Mass Produced"},
+      faction="Zeon - Mass Produced",
+      technical_name="",
+      splash_art="",
+      expansion="EX03-U02",
+      hp="10",
+      vp="5",
+      timeline="1",
+      attacks={
+         {
+            name="3-Barrel Machine Gun",
+            cost="2",
+            range="2",
+            strength="3",
+            effects={
+               "[Critical] [Slow] the target.",
+            }
+         },
+         {
+            name="175mm Cannon",
+            cost="4",
+            range="4",
+            strength="9",
+            effects={
+               "[Strength -1] for each hex between thsi unit and the target.",
+               "[Critical] [Damage +1]",
+            }
+         },
+      },
+      abilities={
+         {
+            name="Rolling In",
+            keywords="[Command] [Energy 1]",
+            description="Move 1. Then, deal [Damage 1] to an enemy within [Range 2]"
+         },
+         {
+            name="Opportunist",
+            keywords="[Ongoing]",
+            description="This unit gains [Strength +2] while attacking damaged enemy units."
+         },
+      }
+   },
+   {
+      name="Gouf [Heat Rusher]",
+      title="Heat Rusher",
+      pilot="Ramba Ral",
+      tags={"Zeon"},
+      faction="Zeon",
+      technical_name="MS-07B",
+      splash_art="",
+      expansion="EX03-U01",
+      hp="15",
+      vp="8",
+      timeline="2",
+      attacks={
+         {
+            name="Heat Saber",
+            cost="2",
+            range="1",
+            strength="4",
+            effects={
+               "[Strength +2] while attacking an enemy affected by [Slow]",
+               "[Critical] [Damage +1]",
+            }
+         },
+         {
+            name="Heat Rod",
+            cost="3",
+            range="2",
+            strength="6",
+            effects={
+               "[Before Attack Roll] Pull 1 the target.",
+               "[Critical] Gain [Energy 1]",
+            }
+         },
+      },
+      abilities={
+         {
+            name="Shock",
+            keywords="[Command] [Energy 1]",
+            description="Deal [Damage +1] to an adjacent enemy, then, [Slow] it."
+         },
+         {
+            name="Exemplar Commander",
+            keywords="[Response]",
+            description="At the start of Round 5 and 10 of each Phase: An allied Mass Produced unit within 4 hexes gains [Energy 1]."
+         },
+      }
    }
 }
