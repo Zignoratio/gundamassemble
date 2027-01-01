@@ -549,6 +549,12 @@ textarea { resize: vertical; min-height: 50px; font-size: 13px; }
   background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 8px);
 }
 .tcard-box.dark { background-color: #3b3b40; }
+/* Black outline around the white text. Shadows, because they look the same in the preview and the html2canvas export. */
+.tcard-box {
+  text-shadow: 0.6px 0 0 #000, -0.6px 0 0 #000, 0 0.6px 0 #000, 0 -0.6px 0 #000,
+    0.45px 0.45px 0 #000, -0.45px 0.45px 0 #000, 0.45px -0.45px 0 #000, -0.45px -0.45px 0 #000;
+}
+.tcard-atk-name { text-shadow: none; }
 .tcard-box-text { font-size: 11px; font-weight: 600; line-height: 1.35; white-space: pre-line; overflow: hidden; padding-bottom: 4px; }
 .tcard-scenario { position: absolute; left: 9px; right: 9px; top: 79px; font-size: 10.5px; line-height: 1; font-weight: 600; }
 .tcard-box.attack { background-color: #d3262c; }
@@ -585,7 +591,7 @@ textarea { resize: vertical; min-height: 50px; font-size: 13px; }
 }
 .kw::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; box-sizing: border-box;
-  background: var(--kw); border: 1px solid rgba(255,255,255,0.4); border-radius: 2px;
+  background: var(--kw); border: 1px solid #000; border-radius: 2px;
 }
 .kw > span { position: relative; }
 /* Export-only: html2canvas draws the badge box high relative to its text. Shift the whole badge down
@@ -719,7 +725,9 @@ const { useState, useRef, useEffect } = React;
 //   1.6.4  2026-11-25  Tactics: TTS deck cards also get "TypeTag: Attack / Command / Response".
 //   1.7.0  2027-01-01  Units: spaces can be typed in the Unit Name and Title fields; keyword buttons on abilities.
 //   1.7.1  2027-01-01  Units: one space between ability keywords ("[Command] [Energy 1]"): buttons, typed text, loaded and exported Lua.
-const EDITOR_VERSION = "1.7.1";
+//   1.7.2  2027-01-01  Tactics: black outlines on the white text, attack icons and [keyword] boxes in the text box.
+//                      Every sheet shows as needing re-export.
+const EDITOR_VERSION = "1.7.2";
 const EDITOR_VERSION_DATE = "2027-01-01";
 
 const EMPTY_ATTACK = { name: "", cost: "", range: "", strength: "", sp_shape: "", effects: [""], crit: "" };
@@ -1216,8 +1224,10 @@ function renderPills(text) {
 }
 
 // Icons are rendered as <img> with an SVG data URI: html2canvas (PNG export) handles those reliably, inline <svg> not.
-function svgImg(path, color, size, vb = 24, extra = {}) {
-  const src = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${vb * 4}' height='${vb * 4}' viewBox='0 0 ${vb} ${vb}' fill='${color}'><path d='${path}'/></svg>`);
+// outline: width of a black outline in card px (0 = none).
+function svgImg(path, color, size, vb = 24, extra = {}, outline = 0) {
+  const line = outline ? ` stroke='#000' stroke-width='${outline * 2 * vb / size}' stroke-linejoin='round' paint-order='stroke'` : "";
+  const src = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${vb * 4}' height='${vb * 4}' viewBox='0 0 ${vb} ${vb}' fill='${color}'><path d='${path}'${line}/></svg>`);
   return <img src={src} alt="" draggable={false} style={{ width: size, height: size, display: "block", ...extra }} />;
 }
 const TC_PATH = {
@@ -1319,9 +1329,9 @@ function TacticsCard({ card, interactive, onArtDrag }) {
             <React.Fragment>
               <div className="tcard-atk-head">
                 <div className="tcard-atk-name">{has(atk.name) ? atk.name : "Weapon"}</div>
-                <div className="tcard-atk-stat">{tcIcon("cost", 16)}<span>{has(atk.cost) ? atk.cost : "–"}</span></div>
-                <div className="tcard-atk-stat">{tcIcon("range", 16)}<span>{has(atk.range) ? atk.range : "–"}</span></div>
-                <div className="tcard-atk-stat">{tcIcon("strength", 16)}<span>{has(atk.strength) ? atk.strength : "–"}</span></div>
+                <div className="tcard-atk-stat">{svgImg(TC_PATH.cost, "#fff", 16, 24, {}, 0.6)}<span>{has(atk.cost) ? atk.cost : "–"}</span></div>
+                <div className="tcard-atk-stat">{svgImg(TC_PATH.range, "#fff", 16, 24, {}, 0.6)}<span>{has(atk.range) ? atk.range : "–"}</span></div>
+                <div className="tcard-atk-stat">{svgImg(TC_PATH.strength, "#fff", 16, 24, {}, 0.6)}<span>{has(atk.strength) ? atk.strength : "–"}</span></div>
               </div>
               <div className="tcard-atk-body">
                 <div className="tcard-atk-fx" ref={fitRef}>
@@ -1606,6 +1616,8 @@ function tcTagsAsLegacy(c) {
       if (tcTagList(c).some((_, i) => tcTagOutlined(c, i))) out.tagLook = "outline";
     } else out[k] = v;
   }
+  // v1.7.2 outlined everything printed in the text box; mark cards that have something in it.
+  if (c.type === "attack" || String(c.effect || "").trim() || String(c.scenario || "").trim()) out.textLook = "outline";
   return out;
 }
 function tcCardSig(c) {
