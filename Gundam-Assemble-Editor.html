@@ -613,8 +613,12 @@ textarea { resize: vertical; min-height: 50px; font-size: 13px; }
 .tcard-tag img { position: absolute; left: calc(100% - 0.3px); top: 0; width: 7.3px; height: 15px; max-width: none; display: block; }
 .tcard-tag + .tcard-tag { margin-left: 10px; }
 /* Outlined tag: no fill, black text, black outline that follows the same slanted tail. */
-.tcard-tag.outline { background: transparent; color: #111; border: 1px solid #111; border-right: none; padding-left: 6px; padding-top: 2px; }
-.tcard-tag.outline img { top: -1px; width: 8.3px; }
+/* The top and bottom lines are an image too (TC_SLANT.tagLines), not a CSS border: browsers round borders to whole screen
+   pixels, so with Windows display scaling the border came out thinner than the slanted end and the two didn't line up. */
+.tcard-tag.outline { background: transparent; color: #111; }
+.tcard-tag.outline img { width: 8.3px; }
+.tcard-tag.outline img.lines { left: 0; width: 100%; }
+.tcard-tag i { position: absolute; left: 0; top: 0; width: 1px; height: 15px; background: #111; }
 .tc-tags-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
 .tc-tag-row { display: flex; align-items: center; gap: 6px; }
 .tc-tag-row input { flex: 1; min-width: 0; }
@@ -729,7 +733,8 @@ const { useState, useRef, useEffect } = React;
 //   1.7.9  2027-01-02  SAVE TO GITHUB: warns before replacing data that changed on GitHub since it was loaded; a card whose
 //                      art didn't load keeps its art link; errors are red and stay until closed; TEST TOKEN checks that
 //                      the token can really save. With a token set, loading reads the newest files straight away.
-const EDITOR_VERSION = "1.7.9";
+//   1.7.10 2027-01-02  Tactics: the slanted end of outlined tags lines up with the rest of the outline at any display scaling.
+const EDITOR_VERSION = "1.7.10";
 const EDITOR_VERSION_DATE = "2027-01-02";
 
 const EMPTY_ATTACK = { name: "", cost: "", range: "", strength: "", sp_shape: "", effects: [""], crit: "" };
@@ -1265,6 +1270,7 @@ const TC_SLANT_COLOR = { attack: "#d3262c", command: "#1d43b6", response: "#dd6a
 const tcSlant = (w, h, body) => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w * 10}' height='${h * 10}' viewBox='0 0 ${w} ${h}' preserveAspectRatio='none'>${body}</svg>`);
 const TC_SLANT = {
   tag: tcSlant(7.3, 15, "<path fill='#111' d='M0 0H7.3L0.3 15H0z'/>"),
+  tagLines: tcSlant(8.3, 15, "<path fill='#111' d='M0 0H8.3V1H0zM0 14H8.3V15H0z'/>"),
   tagOutline: tcSlant(8.3, 15, "<path fill='none' stroke='#111' d='M0 0.5H7.4L0.6 14.5H0'/>"),
   id: (color) => tcSlant(10.3, 17, `<path fill='${color}' d='M10.3 0V17H0L10 0z'/>`),
 };
@@ -1378,7 +1384,7 @@ function TacticsCard({ card, interactive, onArtDrag }) {
         <div className="tcard-bottom">
           {tcTagList(card).length > 0 && (
             <div className="tcard-tags">
-              {tcTagList(card).map((t, i) => <div className={"tcard-tag" + (tcTagOutlined(card, i) ? " outline" : "")} key={i}>{t}<img src={tcTagOutlined(card, i) ? TC_SLANT.tagOutline : TC_SLANT.tag} alt="" draggable={false} /></div>)}
+              {tcTagList(card).map((t, i) => <div className={"tcard-tag" + (tcTagOutlined(card, i) ? " outline" : "")} key={i}>{t}{tcTagOutlined(card, i) && <React.Fragment><i /><img className="lines" src={TC_SLANT.tagLines} alt="" draggable={false} /></React.Fragment>}<img src={tcTagOutlined(card, i) ? TC_SLANT.tagOutline : TC_SLANT.tag} alt="" draggable={false} /></div>)}
             </div>
           )}
           {has(card.cardId) && (
@@ -1696,6 +1702,8 @@ function tcTagsAsLegacy(c) {
   // v1.7.7 made the card type label larger.
   // v1.7.8 made the stripes brighter.
   out.textLook = "outline7";
+  // v1.7.10 redrew outlined tags only.
+  if (tcTagList(c).some((_, i) => tcTagOutlined(c, i))) out.tagLook = "outline2";
   return out;
 }
 function tcCardSig(c) {
