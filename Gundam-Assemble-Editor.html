@@ -721,7 +721,8 @@ const { useState, useRef, useEffect } = React;
 //   1.7.4  2027-01-01  Tactics: no thin light line where the slanted ends of the card number box and tags begin.
 //   1.7.5  2027-01-02  Tactics: exported cards match the preview. The diagonal stripes in the text box are exported, and
 //                      text sits at the same height as in the preview (it was printed slightly low). Black outline on the attack name box.
-const EDITOR_VERSION = "1.7.5";
+//   1.7.6  2027-01-02  Tactics: fixed the card type label in exported cards (broken in 1.7.5).
+const EDITOR_VERSION = "1.7.6";
 const EDITOR_VERSION_DATE = "2027-01-01";
 
 const EMPTY_ATTACK = { name: "", cost: "", range: "", strength: "", sp_shape: "", effects: [""], crit: "" };
@@ -1518,7 +1519,8 @@ function tcAlignText(doc, root) {
   for (const t of nodes) {
     const st = doc.defaultView.getComputedStyle(t.parentElement), key = st.fontFamily + "|" + st.fontSize;
     if (!(key in drops)) drops[key] = tcTextDrop(st.fontFamily, st.fontSize);
-    const s = doc.createElement("span");
+    // Not a <span>: the card's own styles have rules for spans (the type label turns its span sideways).
+    const s = doc.createElement("tc-text");
     s.style.cssText = `position:relative;top:${-drops[key]}px`;
     t.replaceWith(s); s.appendChild(t);
   }
@@ -1662,7 +1664,8 @@ function tcTagsAsLegacy(c) {
   // v1.7.2 outlined the white text in the text box, v1.7.3 also the card type label (on every card) and card number.
   // v1.7.4 redrew the slanted ends of the tags and the card number box.
   // v1.7.5 prints the stripes, places text as in the preview and outlines the attack name box.
-  out.textLook = "outline4";
+  // v1.7.6 fixed the card type label in exports.
+  out.textLook = "outline5";
   return out;
 }
 function tcCardSig(c) {
