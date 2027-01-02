@@ -538,7 +538,7 @@ textarea { resize: vertical; min-height: 50px; font-size: 13px; }
 .tcard-banner span {
   position: absolute; left: 22px; top: 27px; width: 72px; height: 22px; line-height: 22px;
   transform-origin: 0 0; transform: rotate(90deg);
-  color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 11px;
+  color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 14px; /* largest size that fits RESPONSE, the longest label */
   letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap;
 }
 
@@ -722,7 +722,8 @@ const { useState, useRef, useEffect } = React;
 //   1.7.5  2027-01-02  Tactics: exported cards match the preview. The diagonal stripes in the text box are exported, and
 //                      text sits at the same height as in the preview (it was printed slightly low). Black outline on the attack name box.
 //   1.7.6  2027-01-02  Tactics: fixed the card type label in exported cards (broken in 1.7.5).
-const EDITOR_VERSION = "1.7.6";
+//   1.7.7  2027-01-02  Tactics: larger card type label in the corner. Text height in the first exported cards is right too.
+const EDITOR_VERSION = "1.7.7";
 const EDITOR_VERSION_DATE = "2027-01-01";
 
 const EMPTY_ATTACK = { name: "", cost: "", range: "", strength: "", sp_shape: "", effects: [""], crit: "" };
@@ -1500,7 +1501,7 @@ const TC_FORMATS = { webp: { mime: "image/webp", ext: "webp", q: 0.92 }, png: { 
 const canvasToBlob = (canvas, fmt) => new Promise(res => canvas.toBlob(res, TC_FORMATS[fmt].mime, TC_FORMATS[fmt].q));
 // html2canvas prints text a pixel or two lower than the browser does (it estimates each font's baseline with whole-pixel
 // measurements plus a fixed offset). Work out how far off it will be for a font by measuring the way it does.
-function tcTextDrop(family, size) {
+function tcTextDrop(family, size, weight) {
   const box = document.createElement("div"), span = document.createElement("span"), img = document.createElement("img");
   box.style.cssText = "visibility:hidden;margin:0;padding:0;white-space:nowrap";
   span.style.cssText = "margin:0;padding:0"; img.style.cssText = "margin:0;padding:0;vertical-align:baseline";
@@ -1508,6 +1509,7 @@ function tcTextDrop(family, size) {
   img.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"; img.width = img.height = 1;
   span.textContent = "Hidden Text"; box.append(span, img); document.body.appendChild(box);
   const printed = img.offsetTop - span.offsetTop + 2;
+  box.style.fontWeight = weight; // html2canvas ignores the weight; the card's text doesn't
   const real = img.getBoundingClientRect().bottom - span.getBoundingClientRect().top;
   box.remove();
   return printed - real;
@@ -1517,8 +1519,8 @@ function tcAlignText(doc, root) {
   const walk = doc.createTreeWalker(root, 4 /* text nodes */), nodes = [], drops = {};
   while (walk.nextNode()) if (walk.currentNode.data.trim()) nodes.push(walk.currentNode);
   for (const t of nodes) {
-    const st = doc.defaultView.getComputedStyle(t.parentElement), key = st.fontFamily + "|" + st.fontSize;
-    if (!(key in drops)) drops[key] = tcTextDrop(st.fontFamily, st.fontSize);
+    const st = doc.defaultView.getComputedStyle(t.parentElement), key = [st.fontFamily, st.fontSize, st.fontWeight].join("|");
+    if (!(key in drops)) drops[key] = tcTextDrop(st.fontFamily, st.fontSize, st.fontWeight);
     // Not a <span>: the card's own styles have rules for spans (the type label turns its span sideways).
     const s = doc.createElement("tc-text");
     s.style.cssText = `position:relative;top:${-drops[key]}px`;
@@ -1526,6 +1528,10 @@ function tcAlignText(doc, root) {
   }
 }
 async function tcRenderCanvas(el) {
+  // html2canvas measures the normal weight of each font, which the page may not have loaded yet. Load it first, or the
+  // first cards exported after opening the page get their text a little too high or low.
+  const families = new Set([el, ...el.querySelectorAll("*")].map(n => getComputedStyle(n).fontFamily));
+  await Promise.all([...families].map(f => document.fonts.load("400 12px " + f).catch(() => {})));
   return html2canvas(el, {
     scale: TC_EXPORT_SCALE, useCORS: true, allowTaint: true, backgroundColor: null, logging: false, width: TC_W, height: TC_H,
     onclone: (doc, node) => tcAlignText(doc, node),
@@ -1665,7 +1671,8 @@ function tcTagsAsLegacy(c) {
   // v1.7.4 redrew the slanted ends of the tags and the card number box.
   // v1.7.5 prints the stripes, places text as in the preview and outlines the attack name box.
   // v1.7.6 fixed the card type label in exports.
-  out.textLook = "outline5";
+  // v1.7.7 made the card type label larger.
+  out.textLook = "outline6";
   return out;
 }
 function tcCardSig(c) {
