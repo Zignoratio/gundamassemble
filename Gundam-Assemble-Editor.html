@@ -384,6 +384,8 @@ textarea { resize: vertical; min-height: 50px; font-size: 13px; }
   z-index: 999;
   animation: slideIn 0.3s;
 }
+.toast.error { background: #c1121f; color: #fff; display: flex; align-items: flex-start; gap: 14px; max-width: min(560px, calc(100vw - 48px)); line-height: 1.5; }
+.toast.error button { background: none; border: none; color: #fff; font-size: 16px; line-height: 1.2; cursor: pointer; padding: 0 2px; }
 @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
 .empty-state {
@@ -724,8 +726,11 @@ const { useState, useRef, useEffect } = React;
 //   1.7.6  2027-01-02  Tactics: fixed the card type label in exported cards (broken in 1.7.5).
 //   1.7.7  2027-01-02  Tactics: larger card type label in the corner. Text height in the first exported cards is right too.
 //   1.7.8  2027-01-02  Tactics: brighter diagonal stripes in the text box (12% white, was 5%).
-const EDITOR_VERSION = "1.7.8";
-const EDITOR_VERSION_DATE = "2027-01-01";
+//   1.7.9  2027-01-02  SAVE TO GITHUB: warns before replacing data that changed on GitHub since it was loaded; a card whose
+//                      art didn't load keeps its art link; errors are red and stay until closed; TEST TOKEN checks that
+//                      the token can really save. With a token set, loading reads the newest files straight away.
+const EDITOR_VERSION = "1.7.9";
+const EDITOR_VERSION_DATE = "2027-01-02";
 
 const EMPTY_ATTACK = { name: "", cost: "", range: "", strength: "", sp_shape: "", effects: [""], crit: "" };
 const EMPTY_ABILITY = { name: "", keywords: "", description: "" };
@@ -1427,10 +1432,11 @@ function tcTrackingIn(t) {
 function tcLibraryJSON(cards, fmt = "webp", tts = null) {
   const ext = TC_FORMATS[fmt].ext;
   const out = tcAssignFileNames(cards).map(c => {
-    const { art, file, ...rest } = c;
+    // artMissing: the art is on GitHub but could not be downloaded, so its link is kept.
+    const { art, file, artMissing, ...rest } = c;
     // Tags keep their slot positions (an empty first box stays empty); only empty boxes at the end are dropped.
     const tags = (c.tags || []).map(t => String(t ?? "")); while (tags.length && !tags[tags.length - 1].trim()) tags.pop();
-    return { ...rest, tags, artFile: art ? file + "." + ext : null };
+    return { ...rest, tags, artFile: art ? file + "." + ext : artMissing ? c.artFile : null };
   });
   return JSON.stringify({ version: 2, type: "tactics-cards", artDir: TC_ART_DIR, ...(tts ? { tts: tcTrackingOut(tts) } : {}), cards: out }, null, 2);
 }
@@ -1490,9 +1496,24 @@ async function tcHydrateCard(raw, artLoader) {
       }
     } catch (e) { console.warn("art load failed", raw.artFile, e); }
   }
+  card.artMissing = !!raw.artFile && !card.art;
   return card;
 }
-const tcGithubArtLoader = async (file) => { const r = await fetch(GITHUB_CARD_ART_URL + file + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? r.blob() : null; };
+// shas (optional) collects the git id of each art file, so a later save can tell if it changed on GitHub.
+const tcGithubArtLoader = async (file, shas) => {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise(res => setTimeout(res, 400 * attempt));
+    try {
+      const r = await fetch(GITHUB_CARD_ART_URL + file + "?t=" + Date.now(), { cache: "no-store" });
+      if (r.status === 404) return null;
+      if (!r.ok) continue;
+      const blob = await r.blob();
+      if (shas) shas[TC_ART_DIR + "/" + file] = await gitBlobSha(new Uint8Array(await blob.arrayBuffer()));
+      return blob;
+    } catch (e) { if (attempt === 2) throw e; }
+  }
+  return null;
+};
 const tcFolderArtLoader = (dir) => async (file) => {
   try { const sub = await dir.getDirectoryHandle(TC_ART_DIR); const fh = await sub.getFileHandle(file); return await fh.getFile(); } catch { return null; }
 };
@@ -1679,8 +1700,8 @@ function tcTagsAsLegacy(c) {
 }
 function tcCardSig(c) {
   c = tcTagsAsLegacy(c);
-  const { art, artFile, file, isNew, unit, description, rarity, _key, ...rest } = c;
-  return tcHash(_key + tcStable(rest) + (art ? "A" : "-"));
+  const { art, artFile, artMissing, file, isNew, unit, description, rarity, _key, ...rest } = c;
+  return tcHash(_key + tcStable(rest) + (art || artMissing ? "A" : "-"));
 }
 // One sheet: its cards in order.
 function tcSheetSig(pageCards) {
@@ -1689,7 +1710,7 @@ function tcSheetSig(pageCards) {
 // The fingerprint used before v1.5.0. Only for recognising sheets recorded by older versions of the editor.
 function tcSheetSigLegacy(pageCards) {
   const str = pageCards.map(tcTagsAsLegacy).map(c => {
-    const { art, isNew, unit, description, rarity, _key, ...rest } = c;
+    const { art, artMissing, isNew, unit, description, rarity, _key, ...rest } = c;
     const a = art ? art.length + ":" + art.slice(-64) : "";
     return _key + JSON.stringify(rest) + a;
   }).join("|");
@@ -2267,7 +2288,7 @@ function TacticsCardEditor({ cards, setCards, showToast, editing, setEditing, fo
                           <input type="range" className="tc-slider" min="100" max="300" value={editing.artZoom} onChange={(e) => upd("artZoom", parseInt(e.target.value))} />
                         </div>
                         <button className="btn btn-sm" onClick={() => setEditing(c => ({ ...c, artX: 0, artY: 0, artZoom: 100 }))}>RESET</button>
-                        <button className="btn btn-sm btn-danger" onClick={() => setEditing(c => ({ ...c, art: null, artW: 0, artH: 0 }))}>REMOVE</button>
+                        <button className="btn btn-sm btn-danger" onClick={() => setEditing(c => ({ ...c, art: null, artMissing: false, artW: 0, artH: 0 }))}>REMOVE</button>
                       </div>
                     )}
                   </div>
@@ -2361,11 +2382,9 @@ function TacticsCardEditor({ cards, setCards, showToast, editing, setEditing, fo
   );
 }
 
-const GITHUB_UNITS_URL = "https://raw.githubusercontent.com/Zignoratio/gundamassemble/main/GundamAssembleUnits.lua";
 // Tactics card library on GitHub. The JSON sits next to the units lua; each card's art is a separate file
 // in the CardArt/ subfolder, named after the card (e.g. CardArt/epic_shot.jpg), referenced by filename in the JSON.
 const GITHUB_REPO_BASE = "https://raw.githubusercontent.com/Zignoratio/gundamassemble/main/";
-const GITHUB_CARDS_URL = GITHUB_REPO_BASE + TC_JSON_NAME;
 const GITHUB_CARD_ART_URL = GITHUB_REPO_BASE + TC_ART_DIR + "/";
 
 // ---- Saving to GitHub from the editor ----
@@ -2393,17 +2412,40 @@ async function gitBlobSha(u8) {
   const all = new Uint8Array(head.length + u8.length); all.set(head); all.set(u8, head.length);
   return [...new Uint8Array(await crypto.subtle.digest("SHA-1", all))].map(b => b.toString(16).padStart(2, "0")).join("");
 }
+// A data file from GitHub as { text, sha }. With a token it comes from the API, which is always current; the public
+// address can lag a few minutes behind a save.
+async function ghLoadFile(path) {
+  const token = String(await tcDB.get(GH_TOKEN_KEY) || "").trim();
+  let r = null;
+  if (token) {
+    try {
+      r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}?ref=${GH.branch}`, {
+        cache: "no-store", headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" } });
+    } catch (e) {}
+  }
+  if (!r || !r.ok) r = await fetch(GITHUB_REPO_BASE + path + "?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  return { text: new TextDecoder().decode(bytes), sha: await gitBlobSha(bytes) };
+}
 // files: [{ path, bytes }]. Commits, as ONE commit, only the files that differ from what the branch has now.
-// Returns { changed: [paths] } (empty when the repo was already up to date).
-async function ghCommitFiles(token, files, message, onStep = () => {}) {
+// base: { path: git id when it was last loaded or saved here }. Files that are different on GitHub now go to
+// confirmReplace([{ path, known }]) first; known is false when there is no record of what was loaded.
+// Returns { changed: [paths], shas: { path: git id } } (changed is empty when the repo was already up to date), or null if cancelled.
+async function ghCommitFiles(token, files, message, base, confirmReplace, onStep = () => {}) {
   onStep("CHECKING GITHUB…");
   const head = (await ghApi(token, "GET", `/git/ref/heads/${GH.branch}`)).object.sha;
   const baseTree = (await ghApi(token, "GET", `/git/commits/${head}`)).tree.sha;
   const tree = await ghApi(token, "GET", `/git/trees/${baseTree}?recursive=1`);
   const existing = new Map(tree.tree.filter(t => t.type === "blob").map(t => [t.path, t.sha]));
-  const changed = [];
-  for (const f of files) { if (existing.get(f.path) !== await gitBlobSha(f.bytes)) changed.push(f); }
-  if (!changed.length) return { changed: [] };
+  const changed = [], shas = {};
+  for (const f of files) {
+    shas[f.path] = await gitBlobSha(f.bytes);
+    if (existing.get(f.path) !== shas[f.path]) changed.push(f);
+  }
+  if (!changed.length) return { changed: [], shas };
+  const newer = changed.filter(f => existing.has(f.path) && existing.get(f.path) !== base[f.path]).map(f => ({ path: f.path, known: !!base[f.path] }));
+  if (newer.length && !confirmReplace(newer)) return null;
   const entries = [];
   for (let i = 0; i < changed.length; i++) {
     onStep(`UPLOADING ${i + 1}/${changed.length} · ${changed[i].path.toUpperCase()}…`);
@@ -2414,7 +2456,7 @@ async function ghCommitFiles(token, files, message, onStep = () => {}) {
   const newTree = await ghApi(token, "POST", "/git/trees", { base_tree: baseTree, tree: entries });
   const commit = await ghApi(token, "POST", "/git/commits", { message, tree: newTree.sha, parents: [head] });
   await ghApi(token, "PATCH", `/git/refs/heads/${GH.branch}`, { sha: commit.sha });
-  return { changed: changed.map(f => f.path) };
+  return { changed: changed.map(f => f.path), shas };
 }
 
 function App() {
@@ -2439,7 +2481,11 @@ function App() {
   const tcFileRef = useRef();
   const luaRef = useRef();
 
-  const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(""), 2500); };
+  const toastTimer = useRef(null);
+  const showToast = (msg, ms = 2500) => { clearTimeout(toastTimer.current); setToast(msg); toastTimer.current = setTimeout(() => setToast(""), ms); };
+  // Errors stay on screen until they are closed (or the same kind of action works).
+  const [errorMsg, setErrorMsg] = useState("");
+  const showError = (msg) => { setToast(""); setErrorMsg(msg); };
 
   // TTS sheet tracking (card back URL, Steam URL per sheet, what each sheet looked like when exported).
   // Kept here so it can be written into the card JSON and read back from it.
@@ -2462,12 +2508,29 @@ function App() {
   const [showGh, setShowGh] = useState(false);
   const [ghBusy, setGhBusy] = useState("");
   useEffect(() => { tcDB.get(GH_TOKEN_KEY).then(t => { if (t) setGhToken(t); }); }, []);
+  // What each GitHub file looked like when it was last loaded or saved here. Cards are kept in the browser between
+  // visits, so their record is too; units are loaded fresh every time.
+  const unitsBase = useRef({});
+  const cardsBase = useRef({});
+  const setCardsBase = (b) => { cardsBase.current = b; return tcDB.set("ga_cards_base", b); };
+  const confirmReplace = (newer) => {
+    const names = newer.slice(0, 6).map(f => "  " + f.path).join("\n") + (newer.length > 6 ? `\n  and ${newer.length - 6} more` : "");
+    const what = newer.every(f => f.known)
+      ? "These files changed on GitHub after you loaded them here:"
+      : "These files are different on GitHub, and the editor can't tell which copy is newer:";
+    return window.confirm(`STOP: GitHub may have newer data.\n\n${what}\n${names}\n\nOK = replace them with what is in this editor.\nCancel = save nothing. To keep the GitHub copy, download your data here first, then use RELOAD GITHUB.`);
+  };
+  const ghErrorText = (e) => e.status === 401 ? "The token was rejected. It may have expired; make a new one and paste it in GITHUB SETUP."
+    : e.status === 403 || e.status === 404 ? `The token isn't allowed to save to ${GH.owner}/${GH.repo}. It needs Contents: Read and write for that repository. (GitHub says: ${e.message})`
+    : e.status === 422 || e.status === 409 ? `GitHub changed while saving, so nothing was replaced. Try again. (GitHub says: ${e.message})`
+    : e.message;
   const saveGhToken = (t) => { setGhToken(t); tcDB.set(GH_TOKEN_KEY, t); };
+  // Uploads an empty piece of data that belongs to no file or commit: the only sure way to know the token may write.
   const ghTest = async () => {
     try {
-      const r = await ghApi(ghToken.trim(), "GET", "");
-      showToast(r.permissions && r.permissions.push === false ? "TOKEN WORKS BUT CANNOT WRITE TO THE REPO" : "TOKEN OK — " + r.full_name.toUpperCase());
-    } catch (e) { showToast("TOKEN CHECK FAILED — " + (e.status === 401 ? "TOKEN REJECTED" : e.message)); }
+      await ghApi(ghToken.trim(), "POST", "/git/blobs", { content: "", encoding: "utf-8" });
+      setErrorMsg(""); showToast(`TOKEN OK — IT CAN SAVE TO ${GH.owner}/${GH.repo}`.toUpperCase(), 5000);
+    } catch (e) { showError("TOKEN CHECK FAILED — " + ghErrorText(e)); }
   };
   // Commits what the current mode edits: units mode -> the units Lua; cards mode -> the card JSON plus any new/changed art.
   const saveToGithub = async () => {
@@ -2493,11 +2556,17 @@ function App() {
           files.push({ path: `${TC_ART_DIR}/${withArt[i].file}.${ext}`, bytes: new Uint8Array(await blob.arrayBuffer()) });
         }
       }
-      const res = await ghCommitFiles(token, files, `Editor v${EDITOR_VERSION}: update ${isUnits ? "unit data" : "card data"} (${todayStr()})`, setGhBusy);
-      showToast(res.changed.length ? `SAVED ${res.changed.length} FILE(S) TO GITHUB` : "GITHUB IS ALREADY UP TO DATE");
+      const res = await ghCommitFiles(token, files, `Editor v${EDITOR_VERSION}: update ${isUnits ? "unit data" : "card data"} (${todayStr()})`,
+        isUnits ? unitsBase.current : cardsBase.current, confirmReplace, setGhBusy);
+      if (!res) showToast("SAVE CANCELLED — NOTHING CHANGED ON GITHUB", 5000);
+      else {
+        if (isUnits) unitsBase.current = res.shas; else await setCardsBase({ ...cardsBase.current, ...res.shas });
+        setErrorMsg("");
+        showToast(res.changed.length ? `SAVED ${res.changed.length} FILE(S) TO GITHUB` : "GITHUB IS ALREADY UP TO DATE", 5000);
+      }
     } catch (e) {
       console.error(e);
-      showToast("GITHUB SAVE FAILED — " + (e.status === 401 ? "TOKEN REJECTED" : e.status === 403 || e.status === 404 ? "TOKEN CANNOT WRITE TO THE REPO" : e.message));
+      showError("GITHUB SAVE FAILED — " + ghErrorText(e));
     }
     setGhBusy("");
   };
@@ -2507,18 +2576,17 @@ function App() {
   const loadFromGithub = async (replace = true) => {
     setLoadingGithub(true);
     try {
-      const res = await fetch(GITHUB_UNITS_URL + "?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const text = await res.text();
+      const { text, sha } = await ghLoadFile("GundamAssembleUnits.lua");
       const parsed = parseLua(text);
       if (parsed && parsed.length > 0) {
         setUnits(prev => replace ? parsed : [...prev, ...parsed]);
+        unitsBase.current = { "GundamAssembleUnits.lua": sha };
         showToast(`${parsed.length} UNIT(S) LOADED FROM GITHUB`);
       } else {
-        showToast("GITHUB LOAD FAILED — CHECK LUA FORMAT");
+        showError("GITHUB LOAD FAILED — CHECK LUA FORMAT");
       }
     } catch (e) {
-      showToast("GITHUB LOAD FAILED — " + e.message);
+      showError("GITHUB LOAD FAILED — " + e.message);
     } finally {
       setLoadingGithub(false);
     }
@@ -2531,25 +2599,27 @@ function App() {
   const loadCardsFromGithub = async () => {
     setLoadingCards(true);
     try {
-      const res = await fetch(GITHUB_CARDS_URL + "?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const d = await res.json();
+      const { text, sha } = await ghLoadFile(TC_JSON_NAME);
+      const d = JSON.parse(text), shas = { [TC_JSON_NAME]: sha };
       if (!Array.isArray(d.cards)) throw new Error("bad format");
-      const hydrated = await Promise.all(d.cards.map(c => tcHydrateCard(c, tcGithubArtLoader)));
+      const hydrated = await Promise.all(d.cards.map(c => tcHydrateCard(c, (file) => tcGithubArtLoader(file, shas))));
       setTcards(hydrated);
+      await setCardsBase(shas);
       importTracking(d);
       const missing = hydrated.filter((c, i) => d.cards[i].artFile && !c.art).length;
-      showToast(`${d.cards.length} CARD(S) LOADED FROM GITHUB` + (missing ? ` — ${missing} ART FILE(S) MISSING` : ""));
+      if (missing) showError(`${d.cards.length} CARDS LOADED, BUT THE ART FOR ${missing} DIDN'T LOAD. Their art links are kept when you save. Use RELOAD GITHUB to try again, and don't export sheets until the art is back.`);
+      else showToast(`${d.cards.length} CARD(S) LOADED FROM GITHUB`);
       return true;
     } catch (e) {
-      showToast("GITHUB CARD LOAD FAILED — " + e.message);
+      showError("GITHUB CARD LOAD FAILED — " + e.message);
       return false;
     } finally { setLoadingCards(false); }
   };
 
   // Startup: use the locally auto-saved library if there is one (it may hold unsaved edits); otherwise pull GitHub.
   useEffect(() => {
-    tcDB.get(TC_STORAGE_KEY).then(async v => {
+    Promise.all([tcDB.get(TC_STORAGE_KEY), tcDB.get("ga_cards_base")]).then(async ([v, b]) => {
+      cardsBase.current = b || {};
       if (Array.isArray(v) && v.length > 0) setTcards(v.map(tcMigrateCard));
       else await loadCardsFromGithub();
       setTcLoaded(true);
@@ -2583,7 +2653,7 @@ function App() {
         const incoming = await Promise.all(d.cards.map(c => tcHydrateCard(c, loader)));
         const replace = tcards.length === 0 || window.confirm("Replace the current card library? (Cancel = append)");
         setTcards(prev => replace ? incoming : [...prev, ...incoming]);
-        if (replace) importTracking(d);
+        if (replace) { importTracking(d); setCardsBase({}); } // a file from disk: no telling how it compares to GitHub
         showToast(`${incoming.length} CARD(S) LOADED`);
       } catch { showToast("COULD NOT READ JSON"); }
     };
@@ -3224,6 +3294,7 @@ function App() {
                 SAVE TO GITHUB commits straight to {GH.owner}/{GH.repo} ({GH.branch}). It needs a fine-grained personal access token:
                 GitHub → Settings → Developer settings → Fine-grained tokens → Only select repositories: {GH.repo} → Repository permissions → Contents: Read and write.
                 The token is stored in this browser only. It is never put in this file, the JSON or the repo.
+                TEST TOKEN checks that the token can really save, without changing any of your files.
               </div>
               <div className="field-group">
                 <label>Access Token</label>
@@ -3239,7 +3310,9 @@ function App() {
         </div>
       )}
       {ghBusy && <div className="tc-export-overlay">{ghBusy}</div>}
-      {toast && <div className="toast">{toast}</div>}
+      {errorMsg
+        ? <div className="toast error" role="alert"><span>{errorMsg}</span><button title="Close" aria-label="Close" onClick={() => setErrorMsg("")}>✕</button></div>
+        : toast && <div className="toast">{toast}</div>}
     </div>
   );
 }
