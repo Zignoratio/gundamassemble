@@ -6,565 +6,619 @@
     "back": "https://steamusercontent-a.akamaihd.net/ugc/15437785444991035547/28D2B5F477E1B292F1FD870ED8EB71B179F7DF49/",
     "sheets": {
       "DX01": {
-        "sig": "v2-1ny7jru-36",
-        "date": "2026-11-25",
-        "url": "https://steamusercontent-a.akamaihd.net/ugc/10720358127463141939/47966B954E469116038D7D8547BB1438820DA934/",
-        "urlSig": "v2-1ny7jru-36",
-        "urlDate": "2026-11-25",
+        "sig": "v2-1jr7c7w-36",
+        "date": "2027-01-02",
+        "url": "https://steamusercontent-a.akamaihd.net/ugc/14611741665588161647/A7CAF6CA96D420880D2B65C89DA3BE3D3F6850FC/",
+        "urlSig": "v2-1jr7c7w-36",
+        "urlDate": "2027-01-02",
         "cards": [
           {
             "k": "ee034c44",
             "n": "Last Shooting",
-            "h": "1idzvbk"
+            "h": "pkylrj"
           },
           {
             "k": "bf1849c0",
             "n": "Cowardly Reflex",
-            "h": "1ih480q"
+            "h": "faruh"
           },
           {
             "k": "b8a5d72a",
             "n": "Dig In",
-            "h": "n8ogah"
+            "h": "1nhlg3c"
           },
           {
             "k": "22071013",
             "n": "Bold Stand",
-            "h": "1431hcp"
+            "h": "1px85dk"
           },
           {
             "k": "273853ba",
             "n": "Ball Reinforcements",
-            "h": "rxgfxr"
+            "h": "owjrse"
           },
           {
             "k": "39ee17b1",
             "n": "Federation Advance",
-            "h": "ibt4fm"
+            "h": "1u2h4n7"
           },
           {
             "k": "544fb1cd",
             "n": "Pin Down",
-            "h": "scel60"
+            "h": "16x8lbt"
           },
           {
             "k": "be3919f3",
             "n": "Three Man Team",
-            "h": "e84vl4"
+            "h": "tcvtkp"
           },
           {
             "k": "725339f1",
             "n": "White Base Support",
-            "h": "1ojup62"
+            "h": "ppzdh7"
           },
           {
             "k": "158faf5f",
             "n": "Federation Fire",
-            "h": "11zz21j"
+            "h": "sa27c8"
           },
           {
             "k": "a1b01b91",
             "n": "Federation Shield",
-            "h": "1hyh42u"
+            "h": "uhya8n"
           },
           {
             "k": "ae2b3bbb",
             "n": "Formation Defense",
-            "h": "1mjy5cf"
+            "h": "1y8szkw"
           },
           {
             "k": "277012ef",
             "n": "Contest Ground",
-            "h": "n6ce51"
+            "h": "1sbr6xg"
           },
           {
             "k": "da51f3ec",
             "n": "Patch System",
-            "h": "10cnf2v"
+            "h": "cwd1au"
           },
           {
             "k": "3d0d844f",
             "n": "Defensive Matrix",
-            "h": "1gq451u"
+            "h": "t6aovl"
           },
           {
             "k": "675e848e",
             "n": "Veteran Swing",
-            "h": "1stji14"
+            "h": "1xqdh0n"
           },
           {
             "k": "7fc71516",
             "n": "Three-Pronged Assault",
-            "h": "1hjwunh"
+            "h": "158u6rw"
           },
           {
             "k": "4a24c8a0",
             "n": "Dominion of Zeong",
-            "h": "7pyhfm"
+            "h": "1np3zk1"
           },
           {
             "k": "4a4ac71c",
             "n": "Minefield Cascade",
-            "h": "4s2v9k"
+            "h": "1yzrakn"
           },
           {
             "k": "68d28623",
             "n": "Oggo Reinforcements",
-            "h": "1kij5u4"
+            "h": "ly1kvs"
           },
           {
             "k": "f27d74b9",
             "n": "Clean Shot",
-            "h": "13h5zrf"
+            "h": "mgmnuk"
           },
           {
             "k": "18fb6025",
             "n": "Guerrilla Tactics",
-            "h": "hzz447"
+            "h": "1gncu14"
           },
           {
             "k": "a2ca2365",
             "n": "Through the Debris",
-            "h": "6kjtce"
+            "h": "1j6hknz"
           },
           {
             "k": "b8ccfca2",
             "n": "Zeonic Devotion",
-            "h": "14gi3cf"
+            "h": "15h9dk0"
           },
           {
             "k": "c480dfdb",
             "n": "Colony Suppression",
-            "h": "ebkscl"
+            "h": "sbar86"
           },
           {
             "k": "68d2e326",
             "n": "Zaku Ambush Tactics",
-            "h": "ejlqfp"
+            "h": "9qwyqu"
           },
           {
             "k": "3b8c94c3",
             "n": "Zeon Fortification",
-            "h": "2s5qwo"
+            "h": "39j8bt"
           },
           {
             "k": "b3aab8af",
             "n": "Focus",
-            "h": "1h9pdc0"
+            "h": "1v1hvzz"
           },
           {
             "k": "0973671f",
             "n": "Shoulder Bash",
-            "h": "198n1sg"
+            "h": "1g1b1hr"
           },
           {
             "k": "857a0229",
             "n": "Underdog Strike",
-            "h": "73kd3a"
+            "h": "5tfns5"
           },
           {
             "k": "9b88182d",
             "n": "Hyperspeed",
-            "h": "r0ols6"
+            "h": "15wacd3"
           },
           {
             "k": "ea722682",
             "n": "Amuro's Guidance",
-            "h": "1pcgqek"
+            "h": "1v26o3h"
           },
           {
             "k": "a30a334d",
             "n": "N Field Assault",
-            "h": "76ig3c"
+            "h": "1k1vcjt"
           },
           {
             "k": "6ea14d35",
             "n": "Casval's Vengeance",
-            "h": "tan6x3"
+            "h": "xc11ko"
           },
           {
             "k": "c7411622",
             "n": "Kycilia's Final Stand",
-            "h": "1kfm735"
+            "h": "rvls42"
           },
           {
             "k": "128c3b54",
             "n": "N Field Defense",
-            "h": "uz82u8"
+            "h": "hxixu9"
           }
         ]
       },
       "DX02": {
-        "sig": "v2-1jd31oo-2",
-        "date": "2026-11-14",
-        "url": "https://steamusercontent-a.akamaihd.net/ugc/14127487950379123894/D5012A264F6DEC7B69F608FB6E5AE05C5E5D0A65/",
-        "urlSig": "v2-1jd31oo-2",
-        "urlDate": "",
+        "sig": "v2-3q721g-2",
+        "date": "2027-01-02",
+        "url": "https://steamusercontent-a.akamaihd.net/ugc/11921892711766439476/94FDA7FF6843D968CA3E074EF3FDE8F59D818554/",
+        "urlSig": "v2-3q721g-2",
+        "urlDate": "2027-01-02",
         "cards": [
           {
             "k": "dcc349a1",
             "n": "Locked On",
-            "h": "1sqs1l"
+            "h": "1j7n7o8"
           },
           {
             "k": "5a766084",
             "n": "Turn of Fortune",
-            "h": "1ygnztu"
+            "h": "16vfs3l"
           }
         ]
       },
       "EX01": {
-        "sig": "v2-18iycf7-9",
-        "date": "2026-11-22",
-        "url": "https://steamusercontent-a.akamaihd.net/ugc/9995687475885085904/609D9A43C727717127EF01A21BB530F9BFDB95DB/",
-        "urlSig": "v2-18iycf7-9",
-        "urlDate": "2026-11-22",
+        "sig": "v2-13on8dg-9",
+        "date": "2027-01-02",
+        "url": "https://steamusercontent-a.akamaihd.net/ugc/10698282246388274137/E771520D8480A50B8D630451C7BD195B65D7510D/",
+        "urlSig": "v2-13on8dg-9",
+        "urlDate": "2027-01-02",
         "cards": [
           {
             "k": "7e6f24f7",
             "n": "Psycho-Frame Overload",
-            "h": "1owiyea"
+            "h": "16ozwrl"
           },
           {
             "k": "236870f2",
             "n": "Critical Rescue",
-            "h": "82joip"
+            "h": "1si8mxs"
           },
           {
             "k": "1097799e",
             "n": "Swift Appropriation",
-            "h": "1u7gjgc"
+            "h": "1iaawvv"
           },
           {
             "k": "6bcb4525",
             "n": "Full System Burn",
-            "h": "1hnltgy"
+            "h": "13rebgj"
           },
           {
             "k": "aaddef62",
             "n": "On-Site Integration",
-            "h": "1hys0fp"
+            "h": "1bqijfq"
           },
           {
             "k": "e16d104c",
             "n": "Salvage Systems",
-            "h": "14hita4"
+            "h": "1fergr1"
           },
           {
             "k": "1349a9f3",
             "n": "Special OPs",
-            "h": "k3o8f4"
+            "h": "1hak1yp"
           },
           {
             "k": "98cba6fe",
             "n": "Target Reacquisition",
-            "h": "ye4fqi"
+            "h": "e8tbrv"
           },
           {
             "k": "80090dbb",
             "n": "Grunt's Guard",
-            "h": "rhia14"
+            "h": "wl59yf"
           }
         ]
       },
       "EX02": {
-        "sig": "v2-1twz8ev-9",
-        "date": "2026-11-22",
-        "url": "https://steamusercontent-a.akamaihd.net/ugc/16853224965257837508/803D2EF9FDAC1279E3598250BFB42540B7A6A93E/",
-        "urlSig": "v2-1twz8ev-9",
-        "urlDate": "2026-11-22",
+        "sig": "v2-1gyxy2a-9",
+        "date": "2027-01-02",
+        "url": "https://steamusercontent-a.akamaihd.net/ugc/11479178815086907961/7624BB9E3E0425C9A5B527635F46A468523E9F85/",
+        "urlSig": "v2-1gyxy2a-9",
+        "urlDate": "2027-01-02",
         "cards": [
           {
             "k": "42933a14",
             "n": "Bit Assault",
-            "h": "dhijka"
+            "h": "w95vnt"
           },
           {
             "k": "b4078d70",
             "n": "Cold Silence",
-            "h": "krxuin"
+            "h": "7vsaym"
           },
           {
             "k": "773d2ee3",
             "n": "Iśvara Assault",
-            "h": "yrsctf"
+            "h": "clxj1e"
           },
           {
             "k": "5c58e8ea",
             "n": "Dismantle",
-            "h": "11jbdae"
+            "h": "1fhkzh3"
           },
           {
             "k": "7bb2cac3",
             "n": "Drone Assault",
-            "h": "c96cw9"
+            "h": "16z73zu"
           },
           {
             "k": "977fc00f",
             "n": "Interference Pattern",
-            "h": "1hlfj5f"
+            "h": "7h2ppg"
           },
           {
             "k": "9bf08c97",
             "n": "BIT Shield",
-            "h": "1lrpptv"
+            "h": "1mplses"
           },
           {
             "k": "d59c4494",
             "n": "Linked Strike",
-            "h": "1syyk2w"
+            "h": "1wasazd"
           },
           {
             "k": "1d2f30d2",
             "n": "Interception",
-            "h": "fjk77r"
+            "h": "9tvk12"
+          }
+        ]
+      },
+      "EX03": {
+        "sig": "v2-1gh14eg-9",
+        "date": "2027-01-02",
+        "url": "https://steamusercontent-a.akamaihd.net/ugc/11669352039760280369/A4EDA531A1C4F94B5226A95DD5FA85553190EE26/",
+        "urlSig": "v2-1gh14eg-9",
+        "urlDate": "2027-01-02",
+        "cards": [
+          {
+            "k": "d8a2608d",
+            "n": "Ramba Ral's Determination",
+            "h": "o3troe"
+          },
+          {
+            "k": "16634014",
+            "n": "Follow Through",
+            "h": "c5s6jb"
+          },
+          {
+            "k": "88b9e768",
+            "n": "Top Reinforcements",
+            "h": "fyhxp5"
+          },
+          {
+            "k": "09a5b42f",
+            "n": "Garma's Funeral",
+            "h": "1k4o7aa"
+          },
+          {
+            "k": "e3147265",
+            "n": "Spacenoid Ascendancy",
+            "h": "1ja2hst"
+          },
+          {
+            "k": "cf916c85",
+            "n": "Built for Efficiency",
+            "h": "esuqim"
+          },
+          {
+            "k": "756e6af2",
+            "n": "Energy Burst",
+            "h": "hi7iro"
+          },
+          {
+            "k": "940cddf6",
+            "n": "Giant Slayer",
+            "h": "1hdw5is"
+          },
+          {
+            "k": "e02aef1e",
+            "n": "They Just Keep Coming!",
+            "h": "1pld6mb"
           }
         ]
       },
       "Missing_ID": {
-        "sig": "v2-7m5fes-17",
-        "date": "2026-11-25",
-        "url": "https://steamusercontent-a.akamaihd.net/ugc/10409485933960128150/AD6FF86C9735ACF5766FE9ABEC1DA1D17FF717B4/",
-        "urlSig": "v2-7m5fes-17",
-        "urlDate": "2026-11-25",
+        "sig": "v2-1hz1nju-17",
+        "date": "2027-01-02",
+        "url": "https://steamusercontent-a.akamaihd.net/ugc/13034848251397516750/90C97CFED8D90162D399B711130BAD87ED0B03CE/",
+        "urlSig": "v2-1hz1nju-17",
+        "urlDate": "2027-01-02",
         "cards": [
           {
             "k": "62ec9d4f",
             "n": "Breaking the Line",
-            "h": "1e4k8hy"
+            "h": "nxemjb"
           },
           {
             "k": "307d0b6a",
             "n": "Built to Last",
-            "h": "23bycj"
+            "h": "1nnnt9w"
           },
           {
             "k": "8de70edd",
             "n": "Drive Them Back",
-            "h": "2xzhm9"
+            "h": "11cbc76"
           },
           {
             "k": "22d7b9f3",
             "n": "Entrenched Position",
-            "h": "6xkf0i"
+            "h": "7esem9"
           },
           {
             "k": "feca8cbc",
             "n": "Exploited Chaos",
-            "h": "yjtg2w"
+            "h": "1p6giqh"
           },
           {
             "k": "5c56ea2d",
             "n": "Forward Artillery Position",
-            "h": "10w0w17"
+            "h": "1r8tpuy"
           },
           {
             "k": "fa79ab2b",
             "n": "I-Field Generator",
-            "h": "1mb2569"
+            "h": "xm2hww"
           },
           {
             "k": "37f27963",
             "n": "Iron Grip",
-            "h": "eq75nj"
+            "h": "n9lblq"
           },
           {
             "k": "98e8f4e0",
             "n": "Last Shot Counts",
-            "h": "1y1iprt"
+            "h": "1817awo"
           },
           {
             "k": "123b8d8a",
             "n": "Lock Down the Perimeter",
-            "h": "64c3v2"
+            "h": "zxh8yn"
           },
           {
             "k": "42e907f1",
             "n": "Logistics Relay",
-            "h": "1tpq3so"
+            "h": "arljrd"
           },
           {
             "k": "8365cfc8",
             "n": "Rescued Extraction",
-            "h": "1il1ui3"
+            "h": "xpkqei"
           },
           {
             "k": "010a7522",
             "n": "Return Fire",
-            "h": "ykeo66"
+            "h": "7z2o3z"
           },
           {
             "k": "0363a4a3",
             "n": "Shattered Formation",
-            "h": "1smomqn"
+            "h": "mwomds"
           },
           {
             "k": "90ccc53e",
             "n": "Shield the Recovery",
-            "h": "o05p08"
+            "h": "gtfjhl"
           },
           {
             "k": "21799203",
             "n": "Sudden Pressure",
-            "h": "1abejad"
+            "h": "ucynx2"
           },
           {
             "k": "ec892149",
             "n": "Veteran's Momentum",
-            "h": "17m6xao"
+            "h": "klh9mp"
           }
         ]
       },
       "PA01": {
-        "sig": "v2-67jfpe-9",
-        "date": "2026-11-22",
-        "url": "https://steamusercontent-a.akamaihd.net/ugc/13377475749960172954/DA3FBA8792683F6ECF91D9F7419CEFEE844439E3/",
-        "urlSig": "v2-67jfpe-9",
-        "urlDate": "2026-11-22",
+        "sig": "v2-1q74k40-9",
+        "date": "2027-01-02",
+        "url": "https://steamusercontent-a.akamaihd.net/ugc/10590169296247537284/DA3968DFE2AC603C5CEC00063CAC228E60DD293F/",
+        "urlSig": "v2-1q74k40-9",
+        "urlDate": "2027-01-02",
         "cards": [
           {
             "k": "306f1aac",
             "n": "Protective Shot",
-            "h": "1pbgaa0"
+            "h": "1o8o31j"
           },
           {
             "k": "c81e4f68",
             "n": "All In",
-            "h": "2pnd09"
+            "h": "1a7j8bc"
           },
           {
             "k": "2b75215f",
             "n": "Bulwark Siege",
-            "h": "got2ge"
+            "h": "i5luwd"
           },
           {
             "k": "66dbd6c7",
             "n": "Formative Strength",
-            "h": "14s1z5b"
+            "h": "17f443k"
           },
           {
             "k": "31cedfed",
             "n": "Sayla's Encouragement ",
-            "h": "1wywwkd"
+            "h": "18dr7cs"
           },
           {
             "k": "def454de",
             "n": "Breaker Sweep",
-            "h": "hzc6vp"
+            "h": "4udqtw"
           },
           {
             "k": "856172d0",
             "n": "Systematic Elimination",
-            "h": "r4rqgf"
+            "h": "1pvkfvy"
           },
           {
             "k": "efb6658e",
             "n": "Counter Attack",
-            "h": "18e97mi"
+            "h": "1a7ht4p"
           },
           {
             "k": "95686c6b",
             "n": " Interference",
-            "h": "ewqvv"
+            "h": "1ql0cl6"
           }
         ]
       },
       "ST01": {
-        "sig": "v2-17p6yay-18",
-        "date": "2026-11-25",
-        "url": "https://steamusercontent-a.akamaihd.net/ugc/15137366911372397692/BD9F6435CC777ACCFD6074191F5871D619049800/",
-        "urlSig": "v2-17p6yay-18",
-        "urlDate": "2026-11-25",
+        "sig": "v2-r9ww2d-18",
+        "date": "2027-01-02",
+        "url": "https://steamusercontent-a.akamaihd.net/ugc/12806880772079359638/05A415283B667B5FB44BC87E72CEE9E462EB20BA/",
+        "urlSig": "v2-r9ww2d-18",
+        "urlDate": "2027-01-02",
         "cards": [
           {
             "k": "307a939a",
             "n": "Epic Shot",
-            "h": "1karjn2"
+            "h": "ifrnpp"
           },
           {
             "k": "ac0d091b",
             "n": "Sacrificial Overload",
-            "h": "hqujdy"
+            "h": "1yng7id"
           },
           {
             "k": "4b224f74",
             "n": "Iron-Blooded Tenacity",
-            "h": "dqd97e"
+            "h": "i6s56h"
           },
           {
             "k": "077b46eb",
             "n": "Armour Shatter",
-            "h": "5j6v4u"
+            "h": "d19hct"
           },
           {
             "k": "7e9654a8",
             "n": "Field Engineers",
-            "h": "1in8j3d"
+            "h": "kpknzc"
           },
           {
             "k": "23a5d8ad",
             "n": "Hero's Might",
-            "h": "1emiq8w"
+            "h": "1ayk0v"
           },
           {
             "k": "81e4593a",
             "n": "Thrust Boosters",
-            "h": "1130ko4"
+            "h": "1ficaqr"
           },
           {
             "k": "b197ae00",
             "n": "Breaking Blow",
-            "h": "anqwj"
+            "h": "1efn07m"
           },
           {
             "k": "7677c63c",
             "n": "Quick Block",
-            "h": "zxm9dh"
+            "h": "8m768k"
           },
           {
             "k": "29d8df66",
             "n": "Crimson Execution",
-            "h": "5kfjrd"
+            "h": "1cgphoo"
           },
           {
             "k": "cd2630aa",
             "n": "War Edge",
-            "h": "18kibot"
+            "h": "10zyr4c"
           },
           {
             "k": "0e0b240f",
             "n": "Claiming Vengeance",
-            "h": "13onq2w"
+            "h": "1mds3hj"
           },
           {
             "k": "3272be6b",
             "n": "Armor Upgrade",
-            "h": "16hisjz"
+            "h": "b6ls5q"
           },
           {
             "k": "84e7439a",
             "n": "Ghost Step",
-            "h": "17f8qh0"
+            "h": "zalqo3"
           },
           {
             "k": "4446531c",
             "n": "Renewed Power",
-            "h": "1shc38p"
+            "h": "14grup4"
           },
           {
             "k": "a55c581e",
             "n": "Limiter Removal",
-            "h": "1kfbk7c"
+            "h": "dzrl7r"
           },
           {
             "k": "0ee8bc6b",
             "n": "Neutralize",
-            "h": "thmkgf"
+            "h": "14x4tke"
           },
           {
             "k": "1658c94e",
             "n": "Strikethrough",
-            "h": "5fejpe"
+            "h": "1uod80x"
           }
         ]
       }
@@ -3385,9 +3439,9 @@
       },
       "artW": 1000,
       "artH": 613,
-      "artX": 1.333251953125,
-      "artY": -45.999969482421875,
-      "artZoom": 122,
+      "artX": 0.6666259765625,
+      "artY": -17.999969482421875,
+      "artZoom": 133,
       "artFile": "oggo_reinforcements.webp"
     },
     {
@@ -3706,6 +3760,288 @@
       "artY": 62.666656494140625,
       "artZoom": 100,
       "artFile": "kycilia_s_final_stand.webp"
+    },
+    {
+      "_key": "d8a2608d",
+      "type": "response",
+      "name": "Ramba Ral's Determination",
+      "cardId": "EX03-T01",
+      "description": "Gouf [Heat Rusher]",
+      "tags": [
+        "Heat Rusher"
+      ],
+      "effect": "[After Attack Roll] If Gouf is defending, it gains [Energy 1], 1 [Shield], and 1 [Strength] Upgrade.",
+      "scenario": "",
+      "boxStyle": "color",
+      "footer": "Fan-made card · Not for sale",
+      "isNew": false,
+      "attack": {
+        "name": "",
+        "cost": "",
+        "range": "",
+        "strength": "",
+        "sp_shape": "",
+        "effects": [
+          ""
+        ]
+      },
+      "artW": 1280,
+      "artH": 720,
+      "artX": -38.6666259765625,
+      "artY": -36.666656494140625,
+      "artZoom": 100,
+      "artRev": "c96768e3",
+      "artFile": "ramba_ral_s_determination.webp"
+    },
+    {
+      "_key": "16634014",
+      "type": "response",
+      "name": "Follow Through",
+      "cardId": "EX03-T02",
+      "description": "Magella Attack [Heavy Assault]",
+      "tags": [
+        "Heavy Assault"
+      ],
+      "effect": "After another allied unit resolves an attack: Magella Attack makes an attack at [Timeline -2].",
+      "scenario": "",
+      "boxStyle": "color",
+      "footer": "Fan-made card · Not for sale",
+      "isNew": false,
+      "attack": {
+        "name": "",
+        "cost": "",
+        "range": "",
+        "strength": "",
+        "sp_shape": "",
+        "effects": [
+          ""
+        ]
+      },
+      "artW": 1800,
+      "artH": 1171,
+      "artX": 76.6666259765625,
+      "artY": -107.33334350585938,
+      "artZoom": 128,
+      "artRev": "abc4bcad",
+      "artFile": "follow_through.webp"
+    },
+    {
+      "_key": "88b9e768",
+      "type": "command",
+      "name": "Top Reinforcements",
+      "cardId": "EX03-T03",
+      "description": "Magella Top [Air Support]",
+      "tags": [
+        "Air Support"
+      ],
+      "effect": "Add a Magella Top Reinforcement to your Reserve and place its [Timeline] token at the end of the next round. After it is defeated, remove both the unit and its [Timeline] token from the game.",
+      "scenario": "",
+      "boxStyle": "color",
+      "footer": "Fan-made card · Not for sale",
+      "isNew": false,
+      "attack": {
+        "name": "",
+        "cost": "",
+        "range": "",
+        "strength": "",
+        "sp_shape": "",
+        "effects": [
+          ""
+        ]
+      },
+      "artW": 656,
+      "artH": 413,
+      "artX": 51.3333740234375,
+      "artY": 36,
+      "artZoom": 100,
+      "artRev": "c862095c",
+      "artFile": "top_reinforcements.webp"
+    },
+    {
+      "_key": "09a5b42f",
+      "type": "response",
+      "name": "Garma's Funeral",
+      "cardId": "EX03-T04",
+      "description": "",
+      "tags": [
+        "",
+        "Zeon"
+      ],
+      "effect": "After an allied unit is defeated: An allied unit on the battlefield gains [Energy 1] and 1 [Strength] Upgrade.",
+      "scenario": "",
+      "boxStyle": "auto",
+      "footer": "Fan-made card · Not for sale",
+      "isNew": false,
+      "attack": {
+        "name": "",
+        "cost": "",
+        "range": "",
+        "strength": "",
+        "sp_shape": "",
+        "effects": [
+          ""
+        ]
+      },
+      "artW": 960,
+      "artH": 720,
+      "artX": 0,
+      "artY": 0,
+      "artZoom": 100,
+      "artRev": "5cc28251",
+      "artFile": "garma_s_funeral.webp"
+    },
+    {
+      "_key": "e3147265",
+      "type": "response",
+      "name": "Spacenoid Ascendancy",
+      "cardId": "EX03-T05",
+      "description": "",
+      "tags": [
+        "",
+        "Zeon"
+      ],
+      "effect": "After an allied unit deals 3 or more [Damage] to an enemy unit: That allied unit gains [Energy 2].",
+      "scenario": "",
+      "boxStyle": "auto",
+      "footer": "Fan-made card · Not for sale",
+      "isNew": false,
+      "attack": {
+        "name": "",
+        "cost": "",
+        "range": "",
+        "strength": "",
+        "sp_shape": "",
+        "effects": [
+          ""
+        ]
+      },
+      "artW": 960,
+      "artH": 720,
+      "artX": 107.3333740234375,
+      "artY": -4,
+      "artZoom": 100,
+      "artRev": "4834d326",
+      "artFile": "spacenoid_ascendancy.webp"
+    },
+    {
+      "_key": "cf916c85",
+      "type": "command",
+      "name": "Built for Efficiency",
+      "cardId": "EX03-T06",
+      "description": "",
+      "tags": [],
+      "effect": "Each allied Mass Produced unit on the battlefield moves down 1 [Timeline] (units can't go below the current round).",
+      "scenario": "",
+      "boxStyle": "auto",
+      "footer": "Fan-made card · Not for sale",
+      "isNew": false,
+      "attack": {
+        "name": "",
+        "cost": "",
+        "range": "",
+        "strength": "",
+        "sp_shape": "",
+        "effects": [
+          ""
+        ]
+      },
+      "artW": 483,
+      "artH": 634,
+      "artX": 36,
+      "artY": -42.666656494140625,
+      "artZoom": 100,
+      "artRev": "3a1227ed",
+      "artFile": "built_for_efficiency.webp"
+    },
+    {
+      "_key": "756e6af2",
+      "type": "command",
+      "name": "Energy Burst",
+      "cardId": "EX03-T07",
+      "description": "",
+      "tags": [],
+      "effect": "Your active unit deals [Damage 1] for each [Energy] on it to an enemy within [Range 3].",
+      "scenario": "",
+      "boxStyle": "auto",
+      "footer": "Fan-made card · Not for sale",
+      "isNew": false,
+      "attack": {
+        "name": "",
+        "cost": "",
+        "range": "",
+        "strength": "",
+        "sp_shape": "",
+        "effects": [
+          ""
+        ]
+      },
+      "artW": 960,
+      "artH": 720,
+      "artX": -19.333251953125,
+      "artY": 34,
+      "artZoom": 100,
+      "artRev": "2e00d6e2",
+      "artFile": "energy_burst.webp"
+    },
+    {
+      "_key": "940cddf6",
+      "type": "response",
+      "name": "Giant Slayer",
+      "cardId": "EX03-T08",
+      "description": "",
+      "tags": [],
+      "effect": "[Before Attack Roll] The attacking Mass Produced unit gains [Strength +4] this attack.",
+      "scenario": "",
+      "boxStyle": "auto",
+      "footer": "Fan-made card · Not for sale",
+      "isNew": false,
+      "attack": {
+        "name": "",
+        "cost": "",
+        "range": "",
+        "strength": "",
+        "sp_shape": "",
+        "effects": [
+          ""
+        ]
+      },
+      "artW": 1000,
+      "artH": 750,
+      "artX": 45.3333740234375,
+      "artY": 51.333343505859375,
+      "artZoom": 100,
+      "artRev": "a6287b98",
+      "artFile": "giant_slayer.webp"
+    },
+    {
+      "_key": "e02aef1e",
+      "type": "response",
+      "name": "They Just Keep Coming!",
+      "cardId": "EX03-T09",
+      "description": "",
+      "tags": [],
+      "effect": "After an allied Mass Produced unit is defeated: It takes 1 less [Timeline] penalty and immediately redeploys to the hex it was defeated on.",
+      "scenario": "",
+      "boxStyle": "auto",
+      "footer": "Fan-made card · Not for sale",
+      "isNew": false,
+      "attack": {
+        "name": "",
+        "cost": "",
+        "range": "",
+        "strength": "",
+        "sp_shape": "",
+        "effects": [
+          ""
+        ]
+      },
+      "artW": 1800,
+      "artH": 1271,
+      "artX": -14.6666259765625,
+      "artY": 61.333343505859375,
+      "artZoom": 100,
+      "artRev": "12c62f43",
+      "artFile": "they_just_keep_coming.webp"
     }
   ]
 }
